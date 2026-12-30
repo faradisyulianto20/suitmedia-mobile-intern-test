@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/first_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -15,7 +16,7 @@ class MainApp extends StatelessWidget {
       title: 'Suitmedia Test',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const Scaffold(body: Center(child: Text('Hello World!'))),
+      home: const FirstScreen(),
     );
   }
 }

@@ -39,10 +39,11 @@ abstract final class AppTheme {
         filled: true,
         fillColor: Colors.white,
         isDense: true,
-        contentPadding: EdgeInsets.fromLTRB(20, 8, 16, 8),
+        contentPadding: EdgeInsets.fromLTRB(20, 16, 16, 16),
         hintStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 16,
+          fontWeight: FontWeight.w500,
           color: AppColors.hint,
         ),
         border: inputBorder,
@@ -57,6 +58,7 @@ abstract final class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(41),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           shape: const RoundedRectangleBorder(borderRadius: radius),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
