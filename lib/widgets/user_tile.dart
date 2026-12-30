@@ -54,7 +54,8 @@ class UserTile extends StatelessWidget {
                     user.email.toUpperCase(),
                     style: const TextStyle(
                       fontSize: 10,
-                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.email,
                     ),
                   ),
                 ],

@@ -33,7 +33,7 @@ abstract final class AppTheme {
           color: AppColors.textPrimary,
         ),
         // Garis tipis di bawah app bar.
-        shape: Border(bottom: BorderSide(color: AppColors.border)),
+        shape: Border(bottom: BorderSide(color: AppColors.border, width: 0.5)),
       ),
       inputDecorationTheme: const InputDecorationThemeData(
         filled: true,
@@ -69,8 +69,8 @@ abstract final class AppTheme {
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.border,
-        thickness: 1,
-        space: 1,
+        thickness: 0.5,
+        space: 0.5,
       ),
     );
   }
