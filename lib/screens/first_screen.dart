@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/user_provider.dart';
 import '../theme/app_colors.dart';
 import '../utils/palindrome.dart';
+import 'second_screen.dart';
 
 class FirstScreen extends StatefulWidget {
   const FirstScreen({super.key});
@@ -39,6 +42,15 @@ class _FirstScreenState extends State<FirstScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  void _next() {
+    FocusScope.of(context).unfocus();
+    context.read<UserProvider>().setName(_nameController.text);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SecondScreen()),
     );
   }
 
@@ -92,11 +104,7 @@ class _FirstScreenState extends State<FirstScreen> {
                     const SizedBox(height: 45),
                     FilledButton(onPressed: _check, child: const Text('CHECK')),
                     const SizedBox(height: 15),
-                    FilledButton(
-                      // Navigasi dipasang bersama Layar 2.
-                      onPressed: () {},
-                      child: const Text('NEXT'),
-                    ),
+                    FilledButton(onPressed: _next, child: const Text('NEXT')),
                   ],
                 ),
               ),

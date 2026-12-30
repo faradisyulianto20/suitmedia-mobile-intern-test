@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'providers/user_provider.dart';
 import 'screens/first_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -12,11 +14,15 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Suitmedia Test',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const FirstScreen(),
+    // Provider di atas MaterialApp supaya bisa diakses semua layar.
+    return ChangeNotifierProvider(
+      create: (_) => UserProvider(),
+      child: MaterialApp(
+        title: 'Suitmedia Test',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: const FirstScreen(),
+      ),
     );
   }
 }
